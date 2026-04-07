@@ -79,9 +79,9 @@ The solution is the intersection of the line and circle.
 ```python
 import numpy as np
 
-from nonlinear.newton_raphson import NewtonRaphsonSolver
-from problems.nonlinear import NonlinearProblem
-from residuals.autodiff import finite_difference_jacobian
+from solver.nonlinear.newton_raphson import NewtonRaphsonSolver
+from solver.problems.nonlinear import NonlinearProblem
+from solver.residuals.autodiff import finite_difference_jacobian
 
 def F(x):
     x1, x2 = x
@@ -110,11 +110,16 @@ print("residual norm:", residual_norm)
 
 ```text
 BobSolve/
-├── linear/             # Linear system solvers (e.g., LU decomposition)
-├── nonlinear/          # Nonlinear solvers (Newton-Raphson)
-├── time_integrators/   # ODE and DAE time integration methods
-├── problems/           # Problem definitions (ODE, DAE, nonlinear)
-├── residuals/          # Residual evaluation and autodiff tools
+├── solver/
+│   ├── linear/             # Linear system solvers (e.g., LU decomposition)
+│   ├── nonlinear/          # Nonlinear solvers (Newton-Raphson)
+│   ├── time_integrators/   # ODE and DAE time integration methods
+│   ├── problems/           # Problem definitions (ODE, DAE, nonlinear)
+│   └── residuals/          # Residual evaluation and autodiff tools
+├── requirements.txt
+├── makefile
+├── README.md
+├── LICENSE
 ```
 
 ---
