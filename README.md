@@ -1,10 +1,10 @@
 # BobSolve
 
-**BobSolve** is an open-source numerical methods library focused on solving nonlinear systems, ODEs, and DAEs.
+**BobSolve** is an open-source numerical methods library for solving nonlinear systems, ODEs, and DAEs, with an emphasis on clarity and educational value.
 
-It provides clean, from-scratch implementations of core algorithms used in simulation, with an emphasis on clarity, stability, and physical modeling applications.
+It provides clean, from-scratch implementations of core algorithms used in simulation, with a direct correspondence between theory and code.
 
-BobSolve is part of the broader **BobDyn** ecosystem and serves as the numerical foundation for simulation workflows.
+BobSolve is part of the broader **BobDyn** ecosystem and serves as the numerical foundation for simulation workflows. It complements BobLib by providing transparent implementations of the numerical methods used to solve the underlying equations.
 
 ---
 
@@ -67,17 +67,41 @@ pip install -r requirements.txt
 
 ### Example: Solve a nonlinear system
 
+Below is a minimal example using Newton-Raphson.
+
+We solve the system:
+
+* $x^2 + y^2 = 1$ (unit circle)
+* $x - y = 0$ (line $x = y$)
+
+The solution is the intersection of the line and circle.
+
 ```python
-from nonlinear.newton_raphson import NewtonRaphson
+import numpy as np
+
+from nonlinear.newton_raphson import NewtonRaphsonSolver
 from problems.nonlinear import NonlinearProblem
+from residuals.autodiff import finite_difference_jacobian
 
 def F(x):
-    return ...
+    x1, x2 = x
+    return np.array([
+        x1**2 + x2**2 - 1.0,
+        x1 - x2
+    ])
 
-problem = NonlinearProblem(F, x0=[...])
-solver = NewtonRaphson()
+x0 = np.array([0.5, 0.2])
+jac = finite_difference_jacobian(F)
 
-solution = solver.solve(problem)
+problem = NonlinearProblem(F=F, x0=x0, jac=jac)
+solver = NewtonRaphsonSolver(problem=problem, tol=1e-8, max_iter=25)
+
+solution, converged, iterations, residual_norm = solver.solve()
+
+print("solution:", solution)
+print("converged:", converged)
+print("iterations:", iterations)
+print("residual norm:", residual_norm)
 ```
 
 ---
@@ -91,7 +115,6 @@ BobSolve/
 ├── time_integrators/   # ODE and DAE time integration methods
 ├── problems/           # Problem definitions (ODE, DAE, nonlinear)
 ├── residuals/          # Residual evaluation and autodiff tools
-├── submissions/        # Coursework and derivations (reference material)
 ```
 
 ---
@@ -176,6 +199,20 @@ BobSolve follows a strict design philosophy:
 
 ---
 
+## Examples and Validation
+
+BobSolve includes simple, self-contained examples demonstrating solver behavior and usage.
+
+These examples are designed to:
+
+* illustrate how algorithms operate in practice
+* provide quick entry points for new users
+* validate solver implementations
+
+More comprehensive demonstrations and documentation are available through the BobDocs project.
+
+---
+
 ## Example Use Cases
 
 * Solve nonlinear systems arising from implicit equations
@@ -183,18 +220,6 @@ BobSolve follows a strict design philosophy:
 * Solve index-1 DAEs
 * Prototype and analyze numerical methods
 * Support simulation workflows (BobDyn)
-
----
-
-## Submissions
-
-The `submissions/` directory contains coursework and derivations used in developing the methods in this library.
-
-These provide:
-
-* theoretical background
-* method derivations
-* validation examples
 
 ---
 
