@@ -3,7 +3,7 @@ import numpy as np
 from solver.time_integrators.base import TimeIntegrator
 from solver.problems.nonlinear import NonlinearProblem
 from solver.nonlinear.newton_raphson import NewtonRaphsonSolver
-from solver.residuals.autodiff import finite_difference_jacobian
+from solver.residuals import finite_difference_jacobian
 
 
 class EulerBackwardDAEAdaptiveIntegrator(TimeIntegrator):
