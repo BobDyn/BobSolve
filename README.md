@@ -54,9 +54,10 @@ The expected solution is approximately `[0.70710678 0.70710678]`.
 | Solve a dense linear system | [LU factorization](solver/linear/dense_lu.py) |
 | Iterate on a nonlinear residual | [Newton–Raphson](solver/nonlinear/newton_raphson.py) |
 | Integrate an ODE | [Euler, Heun, Adams–Bashforth, theta and Radau methods](solver/time_integrators/) |
-| Integrate a DAE | Backward Euler with a [fixed](solver/time_integrators/euler_backward_dae.py) or [adaptive](solver/time_integrators/euler_backward_dae_adaptive.py) step |
+| Define implicit DAE stages | [Backward Euler](solver/time_integrators/euler_backward_dae.py) and [Radau IIA](solver/time_integrators/radau_IIA.py) |
+| Change DAE step sizing or error control | [Time stepping](solver/time_integrators/_dae.py) and [regression tests](tests/test_dae_steps.py) |
 
-Run `make test` from the repository root.
+Run `make test` or `python -m unittest discover -s tests` from the repository root.
 
 For vehicle studies and their supported solvers, see the
 [BobSim documentation](https://bobdyn.org/bobsim/section-reference).
