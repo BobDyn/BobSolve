@@ -22,7 +22,7 @@ import numpy as np
 
 from solver.nonlinear.newton_raphson import NewtonRaphsonSolver
 from solver.problems.nonlinear import NonlinearProblem
-from solver.residuals.autodiff import finite_difference_jacobian
+from solver.residuals import finite_difference_jacobian
 
 
 def residual(point):
@@ -50,11 +50,13 @@ The expected solution is approximately `[0.70710678 0.70710678]`.
 | Task | Source |
 | --- | --- |
 | Define a nonlinear system, ODE or DAE | [Problem classes](solver/problems/) |
-| Approximate a Jacobian with forward differences | [Residual helper](solver/residuals/autodiff.py) |
+| Approximate a Jacobian with forward differences | [Residual helper](solver/residuals/finite_difference.py) |
 | Solve a dense linear system | [LU factorization](solver/linear/dense_lu.py) |
 | Iterate on a nonlinear residual | [Newton–Raphson](solver/nonlinear/newton_raphson.py) |
 | Integrate an ODE | [Euler, Heun, Adams–Bashforth, theta and Radau methods](solver/time_integrators/) |
 | Integrate a DAE | Backward Euler with a [fixed](solver/time_integrators/euler_backward_dae.py) or [adaptive](solver/time_integrators/euler_backward_dae_adaptive.py) step |
+
+Run `make test` from the repository root.
 
 For vehicle studies and their supported solvers, see the
 [BobSim documentation](https://bobdyn.org/bobsim/section-reference).

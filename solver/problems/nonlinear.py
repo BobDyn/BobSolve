@@ -106,7 +106,7 @@ class NonlinearProblem(Problem):
 
         if self.jac is None:
             raise NotImplementedError(
-                "Jacobian not provided. Please pass autodiff implementation from ../residuals/autodiff.py"  # Implement intelligent autodiff at some point
+                "Supply an analytic Jacobian or pass jac=finite_difference_jacobian(F) from solver.residuals."
             )
 
         x = self._normalize_vector(x)
